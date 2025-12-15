@@ -1,5 +1,41 @@
 # BootstrapResponsiveDrupal
 
+BootstrapResponsiveDrupal is a mobile-first Drupal 10 sub-theme (based on `Classy`) using Bootstrap 5 for layout and components. It is optimized for accessibility, RTL, and responsive breakpoints.
+
+Installation
+1. Copy the theme into your Drupal project's `themes/custom` folder or place it in `themes/` for simple setups.
+
+2. Install node build dependencies (optional, recommended for production):
+
+```bash
+cd themes/bootstrap_responsive_drupal
+npm install
+npm run build
+```
+
+3. Enable theme with Drush or via admin UI:
+
+```bash
+drush theme:enable BootstrapResponsiveDrupal
+drush config-set system.theme default BootstrapResponsiveDrupal
+```
+
+Build & CI
+- This theme uses a small npm build (Sass + terser). `npm run build` copies Bootstrap from `node_modules` to `vendor/`, compiles SCSS, and minifies JS.
+- A GitHub Actions workflow will run the build on pushes to `main`.
+
+Files of interest
+- `bootstrap_responsive_drupal.info.yml`, `bootstrap_responsive_drupal.libraries.yml`
+- `templates/` — `page.html.twig`, `node.html.twig`, `block.html.twig`, `page--search.html.twig`
+- `css/`, `js/`, `scss/`
+
+Accessibility
+- Skip links, ARIA attributes on controls, focus outlines, and logical ordering for keyboard navigation are included.
+
+Notes
+- For production replace CDN usage with local vendor assets (the build script copies Bootstrap into `vendor/`).
+# BootstrapResponsiveDrupal
+
 BootstrapResponsiveDrupal is a mobile-first Drupal 10 sub-theme based on Classy and Bootstrap 5. It provides responsive templates, accessibility-minded markup, RTL support, and lightweight JS enhancements (theme switcher + lazy-loading).
 
 Installation

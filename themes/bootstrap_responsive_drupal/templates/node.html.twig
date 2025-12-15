@@ -1,3 +1,22 @@
+{# Node template using Bootstrap card #}
+<article{{ attributes.addClass('node-article') }} role="article">
+  <div class="card">
+    {% if label and not page %}
+      <div class="card-header"><h2 class="h5"><a href="{{ url }}">{{ label }}</a></h2></div>
+    {% endif %}
+
+    {% if content.field_image is defined and content.field_image|render %}
+      <div class="card-img-top">{{ content.field_image }}</div>
+    {% endif %}
+
+    <div class="card-body">
+      {% if page %}<h1 class="h3">{{ label }}</h1>{% endif %}
+      <div class="card-text">{{ content.body }}</div>
+    </div>
+
+    <div class="card-footer text-muted small">{{ node.created|date('short') }}</div>
+  </div>
+</article>
 {# node template - uses Bootstrap card for content #}
 <article{{ attributes }} role="article">
   <div class="card">

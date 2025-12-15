@@ -1,3 +1,8 @@
+{# Generic block template with Bootstrap styling #}
+<div{{ attributes.addClass('block', 'mb-3') }}>
+  {% if label %}<h3 class="block-title h6">{{ label }}</h3>{% endif %}
+  <div class="block-content">{{ content }}</div>
+</div>
 {# Generic block template with Bootstrap classes #}
 <div{{ attributes.addClass('block', 'mb-3') }}>
   {% if label %}

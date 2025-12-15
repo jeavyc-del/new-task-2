@@ -1,3 +1,88 @@
+{# Main page template - BootstrapResponsiveDrupal #}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}"></head-placeholder>
+    <title>{{ head_title }}</title>
+    {{ head }}{{ styles }}{{ scripts }}
+  </head>
+  <body{{ attributes }}>
+    <a class="visually-hidden-focusable" href="#main-content">Skip to content</a>
+    <header class="site-header py-2 bg-white shadow-sm">
+      <div class="container-fluid d-flex align-items-center justify-content-between">
+        <div class="site-branding d-flex align-items-center">
+          {% if logo %}
+            <a href="{{ path('<front>') }}" title="{{ 'Home'|t }}" rel="home">
+              <img src="{{ logo }}" alt="{{ site_name }} logo" height="40">
+            </a>
+          {% endif %}
+          <div class="ms-3">
+            <h1 class="h5 mb-0">{{ site_name }}</h1>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+          <nav class="navbar navbar-expand-md navbar-light">
+            <div class="container-fluid p-0">
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#primaryNav" aria-controls="primaryNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="primaryNav">
+                {% if primary_menu %}
+                  {{ primary_menu }}
+                {% endif %}
+              </div>
+            </div>
+          </nav>
+
+          <div class="ms-2">
+            <button class="btn btn-outline-secondary" data-theme-toggle aria-pressed="false" aria-label="Toggle theme">Theme</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="site-main container-fluid py-3">
+      <div class="row gx-3">
+        <div class="{{ content_classes|default('col-12') }}">
+          {% if highlighted %}
+            <div class="highlighted">{{ highlighted }}</div>
+          {% endif %}
+
+          {% if breadcrumb %}
+            <nav aria-label="breadcrumb">{{ breadcrumb }}</nav>
+          {% endif %}
+
+          {{ page.top }}
+
+          <section class="hero mb-4">
+            <div class="container">
+              <h2 class="display-6">{{ site_name }}</h2>
+              <p class="lead">Responsive Drupal theme with Bootstrap 5.</p>
+            </div>
+          </section>
+
+          {{ page.content }}
+        </div>
+
+        <aside class="{{ sidebar_classes|default('d-none') }}" role="complementary">
+          {{ page.sidebar_first }}
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer bg-light py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-md-6">&copy; {{ "now"|date("Y") }} {{ site_name }}</div>
+          <div class="col-12 col-md-6 text-md-end">{{ page.footer }}</div>
+        </div>
+      </div>
+    </footer>
+
+    {{ page.bottom }}
+  </body>
+</html>
 {#
   Main page template using Bootstrap grid and components.
 #}
