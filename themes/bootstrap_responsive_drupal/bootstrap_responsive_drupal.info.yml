@@ -1,0 +1,19 @@
+name: BootstrapResponsiveDrupal
+type: theme
+description: 'A mobile-first, Bootstrap 5 based Drupal 10 sub-theme built from Classy, optimized for accessibility and responsiveness.'
+core_version_requirement: ^10
+base theme: classy
+regions:
+  header: Header
+  primary_menu: 'Primary menu'
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  content: Content
+  sidebar_first: 'Sidebar first'
+  footer: Footer
+  offcanvas: Offcanvas
+libraries:
+  - bootstrap_responsive_drupal/global-styling
+engine: twig
+# Allow this theme to be a base for sub-themes
+hidden: false

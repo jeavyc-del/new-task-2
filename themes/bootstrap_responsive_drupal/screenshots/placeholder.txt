@@ -1,0 +1,2 @@
+This directory should contain screenshots for the theme (e.g., screenshot.png).
+Add images demonstrating mobile, tablet, and desktop layouts.

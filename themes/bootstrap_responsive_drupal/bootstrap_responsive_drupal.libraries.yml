@@ -1,0 +1,17 @@
+bootstrap:
+  css:
+    theme:
+      vendor/bootstrap/css/bootstrap.min.css: {}
+  js:
+    vendor/bootstrap/js/bootstrap.bundle.min.js: {}
+
+global-styling:
+  css:
+    theme:
+      css/theme.css: {}
+      css/bootstrap-overrides.css: {}
+  js:
+    js/scripts.min.js: { minified: true }
+    js/scripts.js: { minified: false }
+  dependencies:
+    - core/drupal

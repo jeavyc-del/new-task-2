@@ -1,0 +1,46 @@
+<?php
+
+use Drupal\Core\Template\Attribute;
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function bootstrap_responsive_drupal_preprocess_html(array &$variables) {
+  // Add responsive viewport meta and attach libraries.
+  $variables['#attached']['library'][] = 'bootstrap_responsive_drupal/global-styling';
+
+  // Add classes for direction (RTL) and JS detection.
+  $direction = \Drupal::languageManager()->getCurrentLanguage()->getDirection();
+  $variables['attributes']->addClass('bootstrap-responsive-drupal');
+  if ($direction == 'rtl') {
+    $variables['attributes']->addClass('dir-rtl');
+  }
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function bootstrap_responsive_drupal_preprocess_page(array &$variables) {
+  // Add bootstrap layout classes dynamically.
+  $variables['page']['#attributes']['class'][] = 'container-fluid';
+  // Provide utility classes for regions.
+  if (!empty($variables['page']['sidebar_first'])) {
+    $variables['content_classes'] = 'col-12 col-md-8';
+    $variables['sidebar_classes'] = 'd-none d-md-block col-md-4';
+  }
+  else {
+    $variables['content_classes'] = 'col-12';
+    $variables['sidebar_classes'] = 'd-none';
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function bootstrap_responsive_drupal_preprocess_node(array &$variables) {
+  // Add bootstrap card classes for teasers.
+  $variables['attributes']->addClass('card mb-3');
+  if ($variables['view_mode'] === 'teaser') {
+    $variables['content']['#attributes']['class'][] = 'card-body';
+  }
+}

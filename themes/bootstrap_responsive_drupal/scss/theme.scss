@@ -1,0 +1,16 @@
+// SCSS source for BootstrapResponsiveDrupal
+@use 'sass:map';
+@use 'sass:color';
+
+// Variables - extend or import Bootstrap variables during build
+$primary: #0d6efd;
+$bg: #ffffff;
+
+body{background:$bg;color:#212529}
+
+/* Example mixin use for utilities */
+@mixin sr-only {
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+
+.visually-hidden{@include sr-only}

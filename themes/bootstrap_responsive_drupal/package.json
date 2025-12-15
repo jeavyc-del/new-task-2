@@ -1,0 +1,19 @@
+{
+  "name": "bootstrapresponsivedrupal-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build scripts for BootstrapResponsiveDrupal theme (Sass + terser)",
+  "scripts": {
+    "copy:bootstrap": "mkdir -p vendor/bootstrap/css vendor/bootstrap/js && cp node_modules/bootstrap/dist/css/bootstrap.min.css vendor/bootstrap/css/ && cp node_modules/bootstrap/dist/js/bootstrap.bundle.min.js vendor/bootstrap/js/",
+    "build:css": "sass --no-source-map scss:css --style=compressed",
+    "build:js": "terser js/scripts.js -o js/scripts.min.js -c -m",
+    "build": "npm run copy:bootstrap && npm run build:css && npm run build:js"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.2"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "terser": "^5.18.0"
+  }
+}

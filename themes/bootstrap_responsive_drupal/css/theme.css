@@ -1,0 +1,30 @@
+/* Theme base styles - mobile-first */
+:root{
+  --brd-primary:#0d6efd;
+  --brd-bg:#ffffff;
+  --brd-text:#212529;
+}
+:root[data-theme="dark"]{
+  --brd-bg:#0b1220;
+  --brd-text:#e9eef8;
+}
+
+html,body{height:100%;}
+body{background:var(--brd-bg);color:var(--brd-text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,'Noto Sans',sans-serif;margin:0;padding:0}
+
+/* Utility wrappers */
+.site-branding{padding:.75rem 1rem}
+.hero{padding:2rem 1rem;background:linear-gradient(180deg, rgba(13,110,253,0.08), transparent)}
+.feature-grid .card{border:0}
+
+/* Accessibility focus styles */
+:focus{outline:3px solid rgba(13,110,253,0.25);outline-offset:2px}
+
+/* Offcanvas tweaks */
+.offcanvas{width:320px}
+
+/* RTL support */
+html[dir="rtl"] .site-branding{direction:rtl}
+
+/* Small helpers used from preprocess */
+.d-none{display:none!important}
